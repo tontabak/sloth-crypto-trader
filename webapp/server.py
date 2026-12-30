@@ -57,12 +57,19 @@ def get_session_secret() -> bytes:
     env_sec = os.environ.get("SESSION_SECRET")
     if env_sec:
         return env_sec.encode("utf-8")
+    raw_pg = _pg_get_raw("secret.key")
+    if raw_pg:
+        return raw_pg.strip().encode("utf-8")
     sec_path = GOLD_DIR / "secret.key"
     if sec_path.exists():
-        return sec_path.read_text(encoding="utf-8").strip().encode("utf-8")
+        val = sec_path.read_text(encoding="utf-8").strip()
+        _pg_set_raw("secret.key", val)
+        return val.encode("utf-8")
     GOLD_DIR.mkdir(parents=True, exist_ok=True)
+    _pg_hydrate_all()
     new_sec = secrets.token_hex(32)
     sec_path.write_text(new_sec, encoding="utf-8")
+    _pg_set_raw("secret.key", new_sec)
     return new_sec.encode("utf-8")
 
 
@@ -307,7 +314,115 @@ DEFAULT_CONFIG = {
 }
 
 
+_PG_URL = (os.environ.get("DATABASE_URL") or "").strip()
+_PG_ENABLED = False
+_PG_LOCK = threading.Lock()
+_PG_CACHE: dict[str, str] = {}
+_PG_CONN = None
+
+
+def _pg_connect():
+    global _PG_CONN, _PG_ENABLED
+    if not _PG_URL:
+        return None
+    try:
+        import psycopg2
+        if _PG_CONN is None or _PG_CONN.closed:
+            _PG_CONN = psycopg2.connect(_PG_URL, connect_timeout=8)
+            _PG_CONN.autocommit = True
+            with _PG_CONN.cursor() as cur:
+                cur.execute(
+                    "CREATE TABLE IF NOT EXISTS sloth_kv (key TEXT PRIMARY KEY, val TEXT NOT NULL, updated_at TIMESTAMPTZ DEFAULT NOW())"
+                )
+        _PG_ENABLED = True
+        return _PG_CONN
+    except Exception:
+        _PG_CONN = None
+        return None
+
+
+def _pg_key(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(GOLD_DIR.resolve()).as_posix()
+    except Exception:
+        return path.name
+
+
+def _pg_get_raw(key: str) -> str | None:
+    if key in _PG_CACHE:
+        return _PG_CACHE[key]
+    if not _PG_URL:
+        return None
+    with _PG_LOCK:
+        conn = _pg_connect()
+        if not conn:
+            return None
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT val FROM sloth_kv WHERE key = %s", (key,))
+                row = cur.fetchone()
+            if row:
+                _PG_CACHE[key] = row[0]
+                return row[0]
+        except Exception:
+            try:
+                conn.close()
+            except Exception:
+                pass
+    return None
+
+
+def _pg_set_raw(key: str, raw: str) -> None:
+    if not _PG_URL:
+        return
+    _PG_CACHE[key] = raw
+    with _PG_LOCK:
+        conn = _pg_connect()
+        if not conn:
+            return
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "INSERT INTO sloth_kv (key, val, updated_at) VALUES (%s, %s, NOW()) "
+                    "ON CONFLICT (key) DO UPDATE SET val = EXCLUDED.val, updated_at = NOW()",
+                    (key, raw),
+                )
+        except Exception:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+
+def _pg_hydrate_all() -> None:
+    if not _PG_URL:
+        return
+    with _PG_LOCK:
+        conn = _pg_connect()
+        if not conn:
+            return
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT key, val FROM sloth_kv")
+                rows = cur.fetchall()
+            for k, v in rows:
+                _PG_CACHE[k] = v
+                if k == "secret.key" or k.endswith(".json"):
+                    target = GOLD_DIR / k
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(v, encoding="utf-8")
+        except Exception:
+            pass
+
+
 def read_json_safe(path: Path, default=None):
+    key = _pg_key(path)
+    raw = _pg_get_raw(key)
+    if raw is not None:
+        try:
+            return json.loads(raw)
+        except Exception:
+            pass
     if not path.exists():
         return default
     try:
@@ -317,8 +432,10 @@ def read_json_safe(path: Path, default=None):
 
 
 def write_json(path: Path, data) -> None:
+    raw = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(raw, encoding="utf-8")
+    _pg_set_raw(_pg_key(path), raw)
 
 
 def _px_decimals(px: float | None) -> int:
@@ -5076,6 +5193,7 @@ class Handler(BaseHTTPRequestHandler):
                 "ok": True,
                 "auth": {"user": user, "mode": mode},
                 "workspace": str(WORKSPACE),
+                "storage": "postgres" if _PG_ENABLED else "local_json",
                 "clock": get_gold_session_clock(),
                 "config": cfg,
                 "entry": read_json_safe(data_dir() / "entry.json"),
