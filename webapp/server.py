@@ -5158,6 +5158,19 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(html)
             return
 
+        if parsed.path in ("/sloth-crypto-bg.jpg", "/sloth-crypto-bg.png"):
+            jpg_p = WEBAPP_DIR / "sloth-crypto-bg.jpg"
+            png_p = WEBAPP_DIR / "sloth-crypto-bg.png"
+            img_p = png_p if (parsed.path.endswith(".png") and png_p.exists()) else jpg_p
+            if img_p.exists():
+                b = img_p.read_bytes()
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "image/png" if img_p.suffix == ".png" else "image/jpeg")
+                self.send_header("Content-Length", str(len(b)))
+                self.end_headers()
+                self.wfile.write(b)
+                return
+
         if parsed.path in ("/sloth-crypto-bg.svg", "/sloth-crypto-bg.svg"):
             svg_bytes = (WEBAPP_DIR / "sloth-crypto-bg.svg").read_bytes()
             self.send_response(HTTPStatus.OK)
