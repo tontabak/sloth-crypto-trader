@@ -220,14 +220,23 @@
     .news-meta { font-size: 12.5px; color: var(--muted); }
 
     #mobile-menu-btn { display: none; }
+    .drawer-shade, .btn.mobile-details { display: none; }
     @media (max-width: 900px) {
-      body { grid-template-columns: 1fr; }
+      body { grid-template-columns: minmax(0, 1fr); }
+      body:has(aside.open) { overflow: hidden; }
       #mobile-menu-btn { display: inline-flex; }
       aside {
-        position: fixed; left: -300px; top: 0; bottom: 0; width: 280px; z-index: 600;
-        transition: left .22s ease; box-shadow: 12px 0 36px rgba(0,0,0,0.65);
+        position: fixed; inset: 0 auto 0 0; width: min(84vw, 300px); z-index: 901;
+        transform: translateX(-100%); visibility: hidden; overscroll-behavior: contain;
+        transition: transform .22s ease, visibility .22s;
       }
-      aside.open { left: 0; }
+      aside.open { transform: none; visibility: visible; }
+      aside .nav-btn { min-height: 44px; flex-shrink: 0; }
+      .drawer-shade {
+        display: block; position: fixed; inset: 0; z-index: 900; background: #030712aa;
+        pointer-events: none; opacity: 0; transition: opacity .22s;
+      }
+      aside.open + .drawer-shade { pointer-events: auto; opacity: 1; }
     }
 
     .nav-btn > span:first-child { display: flex; align-items: center; gap: 10px; }
@@ -266,12 +275,59 @@
       .ticker-bar .badge { white-space: normal; overflow-wrap: anywhere; }
       .ticker-bar:first-child > * { flex: 1 1 auto; justify-content: center; }
       #top-world-clock > div { justify-content: flex-start !important; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-cards, .grid-2, .grid-3, .grid-4, .grid-5, .kpi-grid, .pipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      }
       .kpi { padding: 10px; }
       .kpi-val { font-size: 18px; }
+      .content, .card, .topbar, .row, .pipeline { min-width: 0; overflow-wrap: anywhere; }
+      .content { gap: 14px; }
+      .card { padding: 14px !important; }
+      .row > *, .card div, .ticker-bar > * { min-width: 0 !important; }
+      input, select, textarea { min-width: 0 !important; font-size: 16px !important; }
+      input:not([type=checkbox]):not([type=radio]), select, .btn { min-height: 40px; }
+      .btn { white-space: normal; max-width: 100%; justify-content: center; }
+      .table-wrap { width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th, td { padding: 9px 10px; overflow-wrap: normal; }
+      header.topbar, .topbar-left { gap: 6px; }
+      .btn.mobile-details { display: inline-flex; }
+      .topbar:not(.expanded) :is(#top-world-clock, .ticker-bar:first-child > div, #live-interval,
+        #top-price-badge, #top-macro-badge, #auth-user-badge, #auth-reg-btn) { display: none !important; }
+      .ticker-bar:first-child > div { flex-basis: 100%; }
+      #custom-symbol-input { flex: 1; }
+      #selected-coin-bar { padding: 8px 10px !important; gap: 4px !important; }
+      #selected-coin-bar > div { gap: 4px 10px !important; }
+      #selected-coin-bar > div:last-child {
+        display: grid !important; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #scb-hl { grid-column: 1 / -1; }
+      #auth-modal, #briefing-popup-modal { padding: 12px !important; grid-template-columns: minmax(0, 1fr); }
+      #auth-modal > div, #briefing-popup-modal > div {
+        max-height: 90dvh !important; overflow-y: auto; overscroll-behavior: contain;
+        padding: 14px !important; gap: 12px !important; overflow-wrap: anywhere;
+      }
+      #auth-modal > div > *, #briefing-popup-modal > div > * { flex-shrink: 0; min-width: 0; }
+      #auth-modal > div > div:first-child { flex-wrap: wrap; gap: 8px; }
+      #briefing-popup-modal > div > div:first-child .btn { flex: none; }
+      #auth-modal [style*="grid-template-columns"], #brief-pop-body { grid-template-columns: minmax(0, 1fr) !important; }
+      #auth-modal .card > [style*="grid-template-columns"] > div:last-child { order: -1; }
     }
-    @media (max-width: 420px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .grid-cards, .grid-2, .grid-3, .grid-4, .grid-5, .pipe-grid, #corr-insights {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .kpi-grid, #dash-mtf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .ticker-bar { gap: 5px; }
+      #mobile-menu-btn, .ticker-bar:first-child > button { flex: none; }
+      #global-symbol, #global-interval { flex: 1 1 60%; width: 0; }
+      .ticker-bar:last-child > * { flex: 1 1 auto; justify-content: center; }
+      .topbar:not(.expanded) #live-status-badge { flex: 1 1 0; text-align: center; line-height: 1.3; }
+      .ticker-bar:last-child .btn { flex: none; padding-inline: 7px !important; }
+      #selected-coin-bar { line-height: 1.35; }
+      #selected-coin-bar > div:first-child { display: grid !important; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #scb-px { font-size: 17px !important; }
+      #scb-chg { justify-self: start; }
+      .row > :is(select, input:not([type=checkbox]):not([type=radio])) { flex: 1 1 140px !important; }
     }
   </style>
 </head>
@@ -336,6 +392,7 @@
     </div>
   </aside>
 
+  <div class="drawer-shade" aria-hidden="true"></div>
   <main>
     <header class="topbar">
       <div class="topbar-left">
@@ -397,6 +454,7 @@
         </div>
         <div class="ticker-bar">
           <span class="badge ok" id="live-status-badge">🟢 LIVE • --:--:--</span>
+          <button type="button" class="btn mobile-details" aria-expanded="false">เพิ่มเติม ▾</button>
           <span class="badge" id="top-price-badge">BTC-USD: --</span>
           <span class="badge" id="top-macro-badge">Macro: --</span>
           <span class="badge warn" id="auth-user-badge">👤 โหมดผู้มาเยือน (Guest)</span>
@@ -6077,6 +6135,16 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => { updateEaEvaluator(); });
+  </script>
+  <script>
+    document.querySelector('.drawer-shade').addEventListener('click', () => {
+      document.querySelector('aside').classList.remove('open');
+    });
+    document.querySelector('.mobile-details').addEventListener('click', function () {
+      const expanded = this.closest('.topbar').classList.toggle('expanded');
+      this.setAttribute('aria-expanded', String(expanded));
+      this.textContent = expanded ? 'ย่อ ▴' : 'เพิ่มเติม ▾';
+    });
   </script>
 </body>
 </html>
