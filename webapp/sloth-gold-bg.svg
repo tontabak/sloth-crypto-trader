@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#d97706" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070a12" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="leftGlow" cx="15%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="slothGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base obsidian & glows -->
+  <rect width="1920" height="1080" fill="#070a12"/>
+  <rect width="1920" height="1080" fill="url(#bgGlow)"/>
+  <rect width="1920" height="1080" fill="url(#leftGlow)"/>
+
+  <!-- Subtle terminal grid -->
+  <g stroke="#fbbf24" stroke-opacity="0.035" stroke-width="1">
+    <line x1="0" y1="220" x2="1920" y2="220"/>
+    <line x1="0" y1="440" x2="1920" y2="440"/>
+    <line x1="0" y1="660" x2="1920" y2="660"/>
+    <line x1="0" y1="880" x2="1920" y2="880"/>
+    <line x1="380" y1="0" x2="380" y2="1080"/>
+    <line x1="760" y1="0" x2="760" y2="1080"/>
+    <line x1="1140" y1="0" x2="1140" y2="1080"/>
+    <line x1="1520" y1="0" x2="1520" y2="1080"/>
+  </g>
+
+  <!-- Background Golden Candlestick Chart Silhouette -->
+  <g opacity="0.16">
+    <path d="M 80 860 Q 320 790 520 820 T 940 650 T 1360 520 T 1860 300" fill="none" stroke="url(#goldLine)" stroke-width="3"/>
+    <g fill="#f59e0b" stroke="#fbbf24" stroke-width="2">
+      <line x1="180" y1="770" x2="180" y2="890"/><rect x="168" y="800" width="24" height="60" rx="3"/>
+      <line x1="260" y1="740" x2="260" y2="850"/><rect x="248" y="765" width="24" height="55" rx="3"/>
+      <line x1="340" y1="760" x2="340" y2="880"/><rect x="328" y="785" width="24" height="65" rx="3"/>
+      <line x1="420" y1="710" x2="420" y2="820"/><rect x="408" y="730" width="24" height="60" rx="3"/>
+      <line x1="500" y1="680" x2="500" y2="800"/><rect x="488" y="705" width="24" height="65" rx="3"/>
+      <line x1="580" y1="640" x2="580" y2="750"/><rect x="568" y="660" width="24" height="55" rx="3"/>
+      <line x1="660" y1="660" x2="660" y2="770"/><rect x="648" y="685" width="24" height="55" rx="3"/>
+      <line x1="740" y1="590" x2="740" y2="710"/><rect x="728" y="615" width="24" height="60" rx="3"/>
+      <line x1="820" y1="550" x2="820" y2="670"/><rect x="808" y="575" width="24" height="65" rx="3"/>
+      <line x1="900" y1="510" x2="900" y2="630"/><rect x="888" y="535" width="24" height="60" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Stylized Golden SLOTH Emblem (Right-Center Backdrop) -->
+  <g transform="translate(1360, 480)" opacity="0.9">
+    <!-- Outer subtle halo -->
+    <circle cx="0" cy="0" r="290" fill="none" stroke="#f59e0b" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="10,8"/>
+    <circle cx="0" cy="0" r="250" fill="url(#slothGold)" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="2.5"/>
+
+    <!-- Sloth head silhouette -->
+    <ellipse cx="0" cy="10" rx="195" ry="170" fill="#0d1424" fill-opacity="0.72" stroke="#fbbf24" stroke-opacity="0.32" stroke-width="3"/>
+    <!-- Inner face mask -->
+    <ellipse cx="0" cy="22" rx="150" ry="125" fill="#161f33" fill-opacity="0.65"/>
+
+    <!-- Characteristic Sloth Eye Patches -->
+    <ellipse cx="-72" cy="-5" rx="54" ry="38" transform="rotate(-16 -72 -5)" fill="#070a12" fill-opacity="0.85" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="2"/>
+    <ellipse cx="72" cy="-5" rx="54" ry="38" transform="rotate(16 72 -5)" fill="#070a12" fill-opacity="0.85" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="2"/>
+
+    <!-- Stylish Gold-Rimmed Trading Glasses -->
+    <rect x="-126" y="-34" width="106" height="58" rx="16" fill="#f59e0b" fill-opacity="0.12" stroke="#fcd34d" stroke-opacity="0.55" stroke-width="3.5"/>
+    <rect x="20" y="-34" width="106" height="58" rx="16" fill="#f59e0b" fill-opacity="0.12" stroke="#fcd34d" stroke-opacity="0.55" stroke-width="3.5"/>
+    <line x1="-20" y1="-8" x2="20" y2="-8" stroke="#fcd34d" stroke-opacity="0.55" stroke-width="3.5"/>
+
+    <!-- Candle reflections inside glasses -->
+    <polyline points="-108,8 -88,-6 -68,2 -42,-16" fill="none" stroke="#34d399" stroke-opacity="0.55" stroke-width="2.5"/>
+    <polyline points="38,8 58,-6 78,2 104,-16" fill="none" stroke="#34d399" stroke-opacity="0.55" stroke-width="2.5"/>
+
+    <!-- Sloth Nose & Calm Smile -->
+    <ellipse cx="0" cy="46" rx="22" ry="14" fill="#fbbf24" fill-opacity="0.45"/>
+    <path d="M -38 78 Q 0 104 38 78" fill="none" stroke="#fcd34d" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Gold Bullion / Crown Accent -->
+    <polygon points="-45,-185 45,-185 60,-155 -60,-155" fill="#fbbf24" fill-opacity="0.22" stroke="#fcd34d" stroke-opacity="0.4" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow-cyan" cx="22%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="82%" cy="78%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-emerald" cx="75%" cy="15%" r="40%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cyber-grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#38bdf8" stroke-opacity="0.055" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.4" fill="#06b6d4" fill-opacity="0.16"/>
+    </pattern>
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Deep Space Obsidian -->
+  <rect width="1920" height="1080" fill="#050814"/>
+  <rect width="1920" height="1080" fill="url(#cyber-grid)"/>
+  <rect width="1920" height="1080" fill="url(#glow-cyan)"/>
+  <rect width="1920" height="1080" fill="url(#glow-violet)"/>
+  <rect width="1920" height="1080" fill="url(#glow-emerald)"/>
+
+  <!-- Subtle Blockchain Network Nodes -->
+  <g stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <path d="M 120 260 L 340 190 L 580 310 L 840 220 L 1120 340 L 1460 180 L 1780 270"/>
+    <path d="M 180 780 L 440 690 L 710 810 L 980 680 L 1280 790 L 1580 650 L 1840 740"/>
+    <path d="M 340 190 L 440 690 M 840 220 L 980 680 M 1460 180 L 1580 650" stroke-dasharray="4 6" stroke-opacity="0.06"/>
+  </g>
+  <g fill="#22d3ee" fill-opacity="0.18">
+    <circle cx="340" cy="190" r="3.5"/>
+    <circle cx="580" cy="310" r="3"/>
+    <circle cx="840" cy="220" r="4"/>
+    <circle cx="1120" cy="340" r="3"/>
+    <circle cx="1460" cy="180" r="4"/>
+    <circle cx="440" cy="690" r="3.5"/>
+    <circle cx="980" cy="680" r="4"/>
+    <circle cx="1580" cy="650" r="3.5"/>
+  </g>
+
+  <!-- Subtle Ascending Crypto Candlestick Silhouette -->
+  <g opacity="0.085">
+    <line x1="220" y1="740" x2="220" y2="860" stroke="#10b981" stroke-width="2"/>
+    <rect x="210" y="765" width="20" height="65" rx="3" fill="#10b981"/>
+    <line x1="275" y1="710" x2="275" y2="820" stroke="#f43f5e" stroke-width="2"/>
+    <rect x="265" y="735" width="20" height="50" rx="3" fill="#f43f5e"/>
+    <line x1="330" y1="660" x2="330" y2="790" stroke="#10b981" stroke-width="2"/>
+    <rect x="320" y="685" width="20" height="72" rx="3" fill="#10b981"/>
+    <line x1="385" y1="600" x2="385" y2="730" stroke="#10b981" stroke-width="2"/>
+    <rect x="375" y="625" width="20" height="80" rx="3" fill="#10b981"/>
+    <line x1="440" y1="560" x2="440" y2="670" stroke="#06b6d4" stroke-width="2"/>
+    <rect x="430" y="580" width="20" height="64" rx="3" fill="#06b6d4"/>
+  </g>
+
+  <!-- Holographic Trend Wave -->
+  <path d="M 0 880 Q 320 790 640 830 T 1280 710 T 1920 580" fill="none" stroke="url(#line-grad)" stroke-width="2.5"/>
+  <path d="M 0 920 Q 360 850 720 880 T 1440 760 T 1920 640" fill="none" stroke="#8b5cf6" stroke-opacity="0.10" stroke-width="1.5"/>
+
+  <!-- Subtle Hexagonal Crypto Emblem Watermark (Bottom Right) -->
+  <g transform="translate(1580, 760)" opacity="0.07">
+    <polygon points="120,0 224,60 224,180 120,240 16,180 16,60" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+    <polygon points="120,20 206,70 206,170 120,220 34,170 34,70" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="120" y="142" text-anchor="middle" font-family="monospace" font-size="72" font-weight="bold" fill="#22d3ee">₿</text>
+  </g>
+</svg>

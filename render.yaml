@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: sloth-crypto-trader
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python webapp/server.py
+    healthCheckPath: /api/macro
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

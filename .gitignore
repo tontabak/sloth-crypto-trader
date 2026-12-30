@@ -1,0 +1,11 @@
+bin/
+__pycache__/
+*.pyc
+*.log
+*.zip
+crypto/users/
+crypto/users.json
+crypto/secret.key
+crypto/line_bot.json
+crypto/telegram_bot.json
+crypto/calendar_cache.json
