@@ -5202,6 +5202,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(manifest)
             return
 
+        if parsed.path == "/api/health":
+            self.send_json({"ok": True, "status": "alive", "storage": "postgres" if _PG_ENABLED else "local_json"})
+            return
+
         if parsed.path == "/api/auth/me":
             self.send_json({"ok": True, "user": user, "mode": mode})
             return

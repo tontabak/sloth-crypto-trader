@@ -1,0 +1,14 @@
+name: Keep Render Alive 24/7
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping SLOTH Crypto Trader on Render
+        run: |
+          curl -fsS --max-time 30 https://sloth-crypto-trader.onrender.com/api/health || curl -fsS --max-time 30 https://sloth-crypto-trader.onrender.com/api/auth/me
